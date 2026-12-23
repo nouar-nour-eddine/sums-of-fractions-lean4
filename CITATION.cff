@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "Lean 4 formalization of Non-degenerate sums of fractions and a symmetric equation with reciprocals"
+type: software
+authors:
+  - family-names: "Nouar"
+    given-names: "Nour Eddine"
+    orcid: "https://orcid.org/0009-0001-6219-490X"
+version: "0.1.0"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25564677"
+license: Apache-2.0
+repository-code: "https://github.com/nouar-nour-eddine/sums-of-fractions-lean4"
+abstract: "Lean 4 / Mathlib formalization of the paper Non-degenerate sums of fractions and a symmetric equation with reciprocals (Zenodo 10.5281/zenodo.25550487). Theorem 1.3 and all the results of Sections 2 to 4 are proved without hypotheses. Theorem 1.1, Corollary 1.2 and Lemma 5.2 are proved as implications from the two theorems that the paper cites (Bloom and Kuperberg, Theorem 3; Heath-Brown on Cayley's cubic surface), which are hypotheses written in the statements, not axioms. Remarks 4.6 and 5.3 are not formalized."
+keywords:
+  - lean4
+  - mathlib
+  - analytic number theory
+  - sums of fractions
+  - Diophantine equations
+  - formalization

@@ -1,0 +1,14 @@
+name: Lean build
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Axiom check
+        run: lake env lean AxiomCheck.lean
+      - name: Kernel check of the compiled files
+        run: lake env leanchecker NondegenerateSums
+      - name: Correspondence map
+        run: python3 -I -B tools/build_map.py . --check CORRESPONDENCE_MAP.md
