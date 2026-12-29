@@ -1,0 +1,377 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 (mathlib-initiative community standard), filled
+# for the Palomar Registry.
+# Prepared 2026-12-29 from the published formalization
+# (Zenodo 10.5281/zenodo.25564677), converted to Palomar form.
+version: "v0.4"
+
+project:
+  name: "Non-degenerate sums of fractions and a symmetric equation with reciprocals"
+  description: >-
+    Lean 4 / Mathlib formalization of "Non-degenerate sums of
+    fractions and a symmetric equation with reciprocals" (Zenodo
+    10.5281/zenodo.25550487). For the equation
+    1/x_1 + ... + 1/x_r = 1/y_1 + ... + 1/y_r with 1 <= x_i, y_i <= N,
+    let I_r(N), F_r(N) and J_r(N) count all, non-trivial and
+    irreducible solutions. The paper proves
+    floor(N/6) N^(r-2) <= F_r(N) <<_{r,eps} N^(r-1+eps) for r >= 2,
+    N >= 1, eps > 0
+    (Theorem 1.1, thm:equation; the bound conjectured by Konyagin and
+    Korolev, exponent r-1 optimal), the consequences
+    J_r(N) <<_{r,eps} N^(r-1+eps), floor(N/2)(floor(N/2)-1) <= J_3(N)
+    <<_eps N^(2+eps) so J_3(N) = N^(2+o(1)) (the equality encoded
+    by these two bounds, not a separate asymptotic statement; see
+    fidelity (3)), and
+    I_r(N) = r! N^r + O_{r,eps}(N^(r-1+eps)) (Corollary 1.2,
+    cor:equation), the non-degenerate sums-of-fractions bound
+    <<_{k,eps} (Y*)^eps (rho*)^(k/2-1) prod_i n_i for even k >= 6
+    (Theorem 1.3, thm:fractions), and the box bound
+    N(B) <<_{k,eps} Y^eps R^(k/2-1) prod_b n_b (Proposition
+    prop:blockh, k = 2r, r >= 3, eps > 0, constant C > 0).
+    Theorem 1.1 and Corollary 1.2 are conditional only
+    on the cited external inputs stated as explicit hypotheses:
+    BKHypothesis (Bloom-Kuperberg, Theorem 3 of [BK], quoted in
+    Section 1.2, stated in the used range 1 <= n <= Q, Q >= 2 with
+    real thresholds and integer log-exponent) and HBHypothesis
+    (Heath-Brown's bound for Cayley's cubic surface [HB], used in
+    Lemma lem:counts, Section 5, in the derived form
+    << B (log 2B)^6 for integer B >= 1). Bundling qualification:
+    the paper's lower bounds in Theorem 1.1 and Corollary 1.2(ii)
+    are unconditional constructions, but as formalized they are
+    delivered only given hBK and hHB, since each headline
+    statement bundles its lower and upper bounds under the same
+    hypotheses (see fidelity (1)).
+    Theorem 1.3 and Proposition prop:blockh are unconditional.
+    Remark 4.6 (rem:k4) and Remark 5.3 (rem:Jr) are not formalized.
+  # People only; AI contributions are recorded under automation.
+  authors:
+    - "Nour Eddine Nouar"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Nour Eddine Nouar"
+
+classification:
+  arxiv: ["math.NT"]
+  # Paper subject class: Primary 11D45; Secondary 11D68, 11D72, 05C65.
+  # 11D45 counting solutions of Diophantine equations; 11D68 rational
+  # points on varieties; 11D72 equations in many variables; 05C65
+  # hypergraphs.
+  msc2020: ["11D45", "11D68", "11D72", "05C65"]
+
+sources:
+  - title: "Non-degenerate sums of fractions and a symmetric equation with reciprocals"
+    authors:
+      - "Nour Eddine Nouar"
+    id: "10.5281/zenodo.25550487"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25550487"
+    relationship: "formalizes"
+    license: "CC BY 4.0"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "10.5281/zenodo.25564677"
+    relationship: "adapts"
+    note: >-
+      The published formalization of the paper (7 Lean files, 13919
+      lines, as counted in the published deposit), converted here
+      to Palomar form (Challenge/Solution
+      surface, comparator.json, module keyword, README). The conversion changes no statement and
+      no proof. Library files differ from the published ones by the
+      module header, public imports, an expose/public section
+      marker, and removal of the private keyword where the module
+      system requires public visibility; comments were also edited
+      (internal working notes removed or neutralised). Statements
+      and proofs are unchanged.
+
+status:
+  scope: >-
+    Formalized: Theorem 1.1 (thm:equation), Corollary 1.2
+    (cor:equation, all three parts), Theorem 1.3 (thm:fractions,
+    main bound) and Proposition prop:blockh. Conditionality,
+    explicit and complete: thm_equation and cor_equation take the
+    hypotheses hBK : BKHypothesis (Bloom-Kuperberg [BK, Theorem 3]
+    as quoted in Section 1.2, in the range 1 <= n <= Q, Q >= 2 in
+    which the paper uses it, with real thresholds n, Q and integer
+    log-exponent; equivalent to the integer form, see fidelity below) and hHB : HBHypothesis (Heath-Brown
+    [HB] as used in Lemma lem:counts, in the form
+    << B (log 2B)^6 for integer B >= 1 derived in the paper; the
+    integer restriction is weaker, the safe direction). No cited
+    result is an axiom. thm_fractions and prop_blockh take no
+    external hypothesis; the internal assembly hypotheses
+    FractionsHypothesis, BlockHypothesis and TermsHypothesis are
+    discharged inside the development (Assembly.lean) and do not
+    occur in the headline statements. The paper's lower bounds
+    (Theorem 1.1, Corollary 1.2(ii)) are unconditional
+    constructions, formalized only given hBK and hHB because each
+    headline statement bundles lower and upper bounds under the
+    same hypotheses (see fidelity (1)). Not formalized: Remark 4.6
+    (rem:k4), Remark 5.3 (rem:Jr), the introductory discussion
+    statements, and the "in particular" special case of Theorem 1.3
+    as a separate formal statement (see fidelity). Challenge
+    surface for Comparator: thm_equation, cor_equation,
+    thm_fractions, prop_blockh, with the same names and types at
+    root in Challenge.lean and Solution.lean (library declarations
+    are SumsFractions.assembly_thm_equation,
+    SumsFractions.assembly_cor_equation,
+    SumsFractions.fractionsHypothesis_of_section3 and
+    SumsFractions.prop_blockh_unconditional; the root names avoid a
+    duplicate-declaration error when Solution imports the library).
+  # Proof development only; excludes the deliberate sorry placeholders
+  # in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    # Library declaration: SumsFractions.assembly_thm_equation
+    - declaration: "thm_equation"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "BKHypothesis: Bloom-Kuperberg bound <<_j (log Q)^(O_j(1)) n^((j+1)/2) Q^((j-1)/2) for odd j >= 3, 1 <= n <= Q, Q >= 2, taken as the explicit hypothesis hBK, not proved here."
+          source: "Bloom-Kuperberg, Odd moments and adding fractions, Proc. London Math. Soc. (3) 131 (2025), Theorem 3, quoted in Section 1.2 of the source paper (10.5281/zenodo.25550487)."
+        - statement: "HBHypothesis: coprime integer points on Cayley's cubic surface off its nine lines, 0 < |xi_i| <= B, number << B (log 2B)^6 for integer B >= 1, taken as the explicit hypothesis hHB, not proved here."
+          source: "Heath-Brown, The density of rational points on Cayley's cubic surface (2003), as used in Lemma lem:counts, Section 5 of the source paper."
+    # Library declaration: SumsFractions.assembly_cor_equation
+    - declaration: "cor_equation"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "BKHypothesis, as the explicit hypothesis hBK (see assembly_thm_equation)."
+          source: "Bloom-Kuperberg (2025), Theorem 3, quoted in Section 1.2 of the source paper."
+        - statement: "HBHypothesis, as the explicit hypothesis hHB (see assembly_thm_equation)."
+          source: "Heath-Brown (2003), as used in Lemma lem:counts, Section 5 of the source paper."
+    # Library declaration: SumsFractions.fractionsHypothesis_of_section3
+    # (FractionsHypothesis unfolded)
+    - declaration: "thm_fractions"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    # Library declaration: SumsFractions.prop_blockh_unconditional
+    - declaration: "prop_blockh"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "unspecified"
+      tool_setup: >-
+        AI agents directed by the human author: formalization of the
+        paper in parallel tracks against a frozen definitions
+        interface, statement-by-statement correspondence checks
+        against the paper, clean rebuilds, sorry/admit/axiom greps
+        and #print axioms audits, and the Palomar conversion
+        (Challenge/Solution/comparator, README and this formalization.yaml). Model names are
+        intentionally not named, by the author's standing stance.
+        The paper itself records that its computations, proof
+        development and drafting were carried out with AI assistance
+        and checked by the author.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machines; Kaggle CPU session for the Comparator run (2026-12-29)"
+      prompting_notes: >-
+        Standing instruction throughout: formalize faithfully from
+        the paper; never silently fix, weaken or hide a statement,
+        and never turn a cited external result into an axiom - state
+        any conditional gap explicitly as a hypothesis.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Human author: the paper, choice of scope, direction of the
+        work, checking of the proofs, and the release decision.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "n/a"
+        hardware: "n/a"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The formalization was produced by AI agents under the human
+    author's direction, with independent agent audits of the same
+    statements before this package was assembled. The author is the
+    responsible human maintainer; no AI system is listed as an
+    author or maintainer, and model names are intentionally not
+    named.
+
+fidelity:
+  divergences: >-
+    No known mathematical divergence from the source paper for the
+    statements listed as proved, with exponents and quantifiers as
+    in the paper, beyond the qualifications listed below. Known
+    qualifications, stated plainly, none silently repaired: (1) Conditionality is exactly BKHypothesis
+    and HBHypothesis for thm_equation and cor_equation;
+    thm_fractions and prop_blockh are unconditional.
+    BKHypothesis is stated in the range 1 <= n <= Q, Q >= 2, the
+    range in which the paper uses Bloom-Kuperberg Theorem 3
+    (Lemma lem:counts); HBHypothesis is stated in the form
+    << B (log 2B)^6 for integer B >= 1, the paper's own derivation from
+    Heath-Brown's << B (log B)^6, with the six coordinate lines
+    excluded by 0 < |xi_i| and the three pair lines explicit in
+    hbCount. One bundling qualification within that conditionality:
+    in the paper the lower bounds floor(N/6) N^(r-2) <= F_r(N)
+    (Theorem 1.1) and floor(N/2)(floor(N/2)-1) <= J_3(N)
+    (Corollary 1.2(ii)) are unconditional constructions, but as
+    formalized they are delivered only given hBK and hHB, because
+    each headline statement bundles its lower and upper bounds
+    under the same hypotheses; the hypotheses are cited theorems,
+    so the mathematical content is recoverable, but the formal
+    implication as stated is conditional. (2) Remark 4.6 (rem:k4) and Remark 5.3 (rem:Jr) are
+    outside the formalization, declared in the Challenge header.
+    (3) The "in particular" special case of Theorem 1.3
+    (n_i = n, Q_i = Q) and the introductory discussion statements
+    are not formalized as separate statements; the equality
+    J_3(N) = N^(2+o(1)) of Corollary 1.2(ii) is encoded by its two
+    bounds. (4) Definitions needing disclosure: gFactor is the
+    product over primes dividing some q_i (equal to the paper's
+    product for non-empty S); counts are Nat.card of the literal
+    subtype; the paper's N = {1,2,...} is explicit 1 <= q i;
+    floors are natural division; the field Box.G is constrained
+    only at S in S_k and unconstrained outside S_k, but Gamma and
+    boxCount read only S in S_k, so the extra data cannot affect
+    any statement; fracSum at some q_i = 0 silently uses Lean's
+    convention x / 0 = 0 in Q, which occurs only outside the
+    stated ranges (q_i >= 1 wherever fracSum is used in a
+    headline statement). Further conventions, as disclosed in this file and the Challenge header: Nat.card of an
+    infinite subtype is 0 in Lean, but every count is finite in
+    its stated range (boxCount is a Finset card, proved in
+    Section 3), so no count is the infinite-type trap; eCount
+    at empty S or non-prime p and gFactor at some q_i = 0 take
+    their literal Lean values and are used only at non-empty S,
+    prime p and q_i >= 1 respectively; suprema over Fin 0 take
+    their literal value and occur only outside the stated
+    ranges (k >= 6 in the headlines); natural subtraction in
+    r - 2, r - 1, (N/2) - 1 and the BKHypothesis exponents
+    (j +- 1)/2 is exact in every stated range (exact natural
+    division at odd j); real powers are Real.rpow while integer
+    powers are monoid powers, each used as written; the
+    existential constant for the J_3 upper bound in Corollary
+    1.2(ii) sits inside the universal quantifier over r, so C
+    may syntactically depend on r, which is logically equivalent
+    to the paper's bound since J_3 does not involve r
+    (instantiate r = 2); that lower bound is stated for all N,
+    including N = 0, where natural subtraction makes it trivial,
+    while the paper states N >= 1; and HBHypothesis
+    coprimality is encoded as: for every natural d, if d divides
+    every coordinate xi_i then d = 1, which is gcd = 1 (the
+    d = 0 premise is false since every xi_i is nonzero).
+    (5) Challenge/Solution theorem
+    names are at root (thm_equation, cor_equation, thm_fractions,
+    prop_blockh), not SumsFractions.*, because redeclaring
+    SumsFractions.<name> in Solution after importing the library is
+    a duplicate-declaration error; types are identical in both
+    modules (verified textually) and Solution proofs are qualified
+    references to the library theorems. Challenge.lean is
+    self-contained (Mathlib imports only; the 25 needed definition
+    bodies inlined verbatim from Defs.lean and Section5.lean
+    (fracCount), verified verbatim; docstrings verbatim except
+    fracCount's, newly written since Section5.lean has none).
+    (6) Comparator acceptance was verified on Kaggle CPU on
+    2026-12-29: it printed "Your solution is okay!", con-ron
+    accepted 47,257 declarations (as recorded in that run's log),
+    and the nanoda and Lean kernels
+    accept the solution. Caveat: that run used Comparator's
+    --inadvisably-no-sandbox flag because bubblewrap is blocked in
+    Kaggle containers and in the preparation environment; the
+    kernel replay is unchanged and Palomar runs Comparator
+    sandboxed in its own environment. leanchecker on the Solution
+    module also passed locally. (7) Toolchain is
+    leanprover/lean4:v4.37.0-rc1 with Mathlib v4.37.0-rc1, the
+    versions the published formalization was built with, rather
+    than the template's v4.37.1; updating the pin requires a
+    rebuild against the newer Mathlib.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - Nour Eddine Nouar
+  notes: >-
+    Nour Eddine Nouar (paper author) read Challenge.lean on
+    2026-12-29 and confirmed its statements match the paper.
+    Statement-by-statement correspondence check of the main surface
+    (Theorem 1.1, Corollary 1.2, Theorem 1.3, Proposition
+    prop:blockh) against the paper, recorded in the alignment section below.
+    Local verification 2026-12-29: lake build of the library,
+    Challenge and Solution completed successfully (7257 jobs, as
+    recorded from the local build of 2026-12-29),
+    Challenge with exactly 4 sorry warnings by design, Solution
+    and library clean, no admit, axiom or native_decide;
+    #print axioms for the four headline theorems exactly
+    [propext, Classical.choice, Quot.sound];
+    leanchecker Solution passes. Comparator acceptance verified on Kaggle CPU
+    2026-12-29 ("Your solution is okay!", both external kernels;
+    --inadvisably-no-sandbox caveat in fidelity (6)).
+    Apart from the author's
+    own Challenge reading recorded above, this is agent review and
+    self-assessment, not independent human peer review.
+
+alignment:
+  # Library declarations live in SumsFractions.*; the compared
+  # Challenge/Solution declarations are at root (thm_equation,
+  # cor_equation, thm_fractions, prop_blockh), see fidelity (5).
+  namespace: "SumsFractions"
+  statements:
+    - source: "Section 1.1-1.2 and 2.1 definitions: non-degenerate and rational solutions, g_S, box, Gamma_i, varrho_i, Y, N(B), rho*, Y*, I_r(N), F_r(N), J_r(N)"
+      lean: "SumsFractions.NonDegenerate, SumsFractions.RationalSolution, SumsFractions.gFactor, SumsFractions.Box, SumsFractions.Gamma, SumsFractions.varrho, SumsFractions.Ybox, SumsFractions.boxCount, SumsFractions.rhoStar, SumsFractions.YStar, SumsFractions.fracCount, SumsFractions.Ir, SumsFractions.Fr, SumsFractions.Jr"
+      module: "NondegenerateSums.Defs"
+      status: "definitions"
+      note: "Definitions only; status is a freeform honest description (the schema's suggested values do not include a definitions-only entry), and lean is a comma-separated list of the principal definitions, not a single declaration. The module field names the module containing all listed definitions except fracCount, which is in NondegenerateSums.Section5; no single module contains all of them. In total 25 definition bodies are inlined verbatim in Challenge.lean: 24 from NondegenerateSums/Defs.lean and fracCount from NondegenerateSums/Section5.lean; docstrings verbatim except fracCount's, newly written. gFactor product over primes dividing some q_i; counts are Nat.card of the literal subtype."
+    - source: "Theorem 1.1 (thm:equation): floor(N/6) N^(r-2) <= F_r(N) <<_{r,eps} N^(r-1+eps), r >= 2, N >= 1"
+      lean: "SumsFractions.assembly_thm_equation"
+      module: "NondegenerateSums.Assembly"
+      status: "proved"
+      note: "Conditional on hBK : BKHypothesis and hHB : HBHypothesis alone; Challenge/Solution name thm_equation."
+    - source: "Corollary 1.2 (cor:equation): (i) J_r(N) <<_{r,eps} N^(r-1+eps); (ii) floor(N/2)(floor(N/2)-1) <= J_3(N) <<_eps N^(2+eps); (iii) I_r(N) = r! N^r + O_{r,eps}(N^(r-1+eps))"
+      lean: "SumsFractions.assembly_cor_equation"
+      module: "NondegenerateSums.Assembly"
+      status: "proved"
+      note: "Conditional on hBK and hHB alone; J_3(N) = N^(2+o(1)) encoded by the two bounds; Challenge/Solution name cor_equation."
+    - source: "Theorem 1.3 (thm:fractions), main bound: non-degenerate solutions <<_{k,eps} (Y*)^eps (rho*)^(k/2-1) prod_i n_i, even k >= 6"
+      lean: "SumsFractions.fractionsHypothesis_of_section3"
+      module: "NondegenerateSums.Assembly"
+      status: "proved"
+      note: "Unconditional; FractionsHypothesis of Section5.lean unfolded; Challenge/Solution name thm_fractions. The in-particular special case is not a separate statement."
+    - source: "Proposition prop:blockh (Section 4): N(B) <<_{k,eps} Y^eps R^(k/2-1) prod_b n_b for varrho_b <= R, k = 2r"
+      lean: "SumsFractions.prop_blockh_unconditional"
+      module: "NondegenerateSums.Assembly"
+      status: "proved"
+      note: "Unconditional, r >= 3, constant C > 0 depending only on r and eps; Challenge/Solution name prop_blockh."
+    - source: "Bloom-Kuperberg Theorem 3, quoted in Section 1.2"
+      lean: "SumsFractions.BKHypothesis"
+      module: "NondegenerateSums.Defs"
+      status: "literature-dependency"
+      note: "Cited external result, not proved here and never an axiom; enters only as the explicit hypothesis hBK, in the used range 1 <= n <= Q, Q >= 2."
+    - source: "Heath-Brown bound for Cayley's cubic surface, used in Lemma lem:counts (Section 5)"
+      lean: "SumsFractions.HBHypothesis"
+      module: "NondegenerateSums.Defs"
+      status: "literature-dependency"
+      note: "Cited external result, not proved here and never an axiom; enters only as the explicit hypothesis hHB, in the paper's derived form << B (log 2B)^6, integer B >= 1."
+    - source: "Remark 4.6 (rem:k4): failure for k = 4"
+      lean: "not formalized"
+      module: "n/a"
+      status: "not-formalized"
+      note: "Declared out of scope in the Challenge header. The lean and module fields are descriptions, not a declaration or module name: no Lean declaration or module corresponds to this remark."
+    - source: "Remark 5.3 (rem:Jr): order of J_r(N) for r >= 4"
+      lean: "not formalized"
+      module: "n/a"
+      status: "not-formalized"
+      note: "Declared out of scope in the Challenge header. The lean and module fields are descriptions, not a declaration or module name: no Lean declaration or module corresponds to this remark."
+
+acknowledgements: >-
+  Lean 4 and Mathlib (toolchain leanprover/lean4:v4.37.0-rc1,
+  Mathlib v4.37.0-rc1). Bloom-Kuperberg (2025) and Heath-Brown
+  (2003), cited as explicit hypotheses as in the paper. The
+  published formalization (Zenodo 10.5281/zenodo.25564677),
+  converted here to Palomar form.

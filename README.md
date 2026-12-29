@@ -1,163 +1,172 @@
-[![Lean build](https://github.com/nouar-nour-eddine/sums-of-fractions-lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/nouar-nour-eddine/sums-of-fractions-lean4/actions/workflows/lean.yml)
+# Non-degenerate sums of fractions and a symmetric equation with reciprocals
 
-# Lean 4 formalization of "Non-degenerate sums of fractions and a symmetric equation with reciprocals"
+Lean 4 / Mathlib formalization of Nour Eddine Nouar's paper
+*Non-degenerate sums of fractions and a symmetric equation with
+reciprocals* (Zenodo, https://doi.org/10.5281/zenodo.25550487),
+packaged in Palomar form: a trusted statement surface in
+`Challenge.lean`, the proof development in `NondegenerateSums/`, and
+`Solution.lean` proving exactly the Challenge statements.
 
-Author: Nour Eddine Nouar
+## Headline results
 
-- Paper: https://doi.org/10.5281/zenodo.25550487 (version 1)
-- This formalization, version 0.1.0: https://doi.org/10.5281/zenodo.25564677
+For the equation `1/x_1 + … + 1/x_r = 1/y_1 + … + 1/y_r` with
+`1 ≤ x_i, y_i ≤ N`, let `I_r(N)`, `F_r(N)` and `J_r(N)` count all,
+non-trivial and irreducible solutions.
 
-This is version 0.1.0. The numbers of sections, results and equations below are those of the
-paper.
+- **Theorem 1.1** (`thm_equation`): for `r ≥ 2` and `ε > 0`,
+  `⌊N/6⌋ N^{r-2} ≤ F_r(N) ≪_{r,ε} N^{r-1+ε}` for `N ≥ 1`. This is the
+  bound conjectured by Konyagin and Korolev, with optimal exponent
+  `r - 1`.
+- **Corollary 1.2** (`cor_equation`): for `r ≥ 2`, `ε > 0`, `N ≥ 1`,
+  `J_r(N) ≪_{r,ε} N^{r-1+ε}`;
+  `⌊N/2⌋(⌊N/2⌋-1) ≤ J_3(N) ≪_ε N^{2+ε}`, so `J_3(N) = N^{2+o(1)}`
+  (encoded by these two bounds, not as a separate asymptotic
+  statement);
+  and `I_r(N) = r! N^r + O_{r,ε}(N^{r-1+ε})`.
+- **Theorem 1.3** (`thm_fractions`): for even `k ≥ 6`, `ε > 0`,
+  and real thresholds `n_i, Q_i : ℝ` with `n_i ≥ 1`, `Q_i ≥ 1`, the number of
+  non-degenerate solutions of `∑_i a_i/q_i = 0` with `1 ≤ q_i ≤ Q_i`,
+  `(a_i, q_i) = 1`, `0 < |a_i| ≤ n_i` is
+  `≪_{k,ε} (Y*)^ε (ρ*)^{k/2-1} ∏_i n_i`.
+- **Proposition `prop:blockh`** (`prop_blockh`, §4): for `k = 2r`,
+  `r ≥ 3`, `ε > 0`, there is a constant `C > 0` (depending only on
+  `r`, `ε`) such that for `R ≥ 1` and every box `𝔅` — `G_S` a
+  power of two with `G_S ≥ 1` for `S ∈ 𝒮_k`, real `n_i ≥ 1` — with
+  `ϱ_b ≤ R` for all `b`, the box bound
+  `N(𝔅) ≤ C · Y^ε R^{k/2-1} ∏_b n_b` holds. Here `N(𝔅)`
+  (`boxCount`) counts the non-degenerate rational solutions
+  `(a, q)` with `G_S ≤ g_S(q) < 2G_S` for all `S ∈ 𝒮_k` and
+  `|a_i| ≤ n_i` for all `i`, `Γ_i = ∏_{S∋i} G_S`,
+  `ϱ_i = Γ_i/n_i`, and `Y = max(2, max_i Γ_i, max_i n_i)`
+  (`Ybox`).
 
-## What is formalized
+## Conditionality, stated exactly
 
-Every numbered result of the paper has a statement in Lean 4 with Mathlib and a complete
-proof, except Remarks 4.6 and 5.3. The proofs are checked by Lean when the project is built.
-All declarations are in the namespace `SumsFractions`.
+Theorem 1.1 and Corollary 1.2 are conditional only on the two cited
+external inputs, taken as explicit hypotheses of the statements,
+never as axioms:
 
-### Main results
+- `hBK : BKHypothesis` — Bloom–Kuperberg, Theorem 3 of [BK], quoted
+  in §1.2 of the paper: for odd `j ≥ 3` there are `C : ℝ` and an
+  integer log-exponent `A : ℕ` with `0 ≤ C` (encoded
+  `∃ C A, 0 ≤ C ∧ …`) such that for real thresholds `n, Q : ℝ` in
+  the range in which the paper uses it, `1 ≤ n ≤ Q`, `Q ≥ 2`
+  (weaker than the unrestricted §1.2 quotation), the number of
+  solutions of `∑_i a_i/q_i ∈ ℤ` with `1 ≤ q_i`, `(a_i, q_i) = 1`,
+  `|a_i| ≤ n` and `q_i ≤ Q` is at most
+  `C (log Q)^A n^{(j+1)/2} Q^{(j-1)/2}`, where `C` and `A`
+  depend only on `j` and the exponents `(j ± 1)/2` are natural
+  division, exact at odd `j`, giving monoid powers. The real
+  thresholds are
+  equivalent to the integer form: `bkCount j n Q` depends only on
+  `⌊n⌋` and `⌊Q⌋` (the counted `a_i, q_i` are integers), and the
+  right-hand side is monotone in `n, Q` for `Q ≥ 2`.
+- `hHB : HBHypothesis` — Heath-Brown's bound for Cayley's cubic
+  surface [HB], in the form used in Lemma `lem:counts` (§5): there
+  is `C : ℝ` with `0 ≤ C` (encoded `∃ C, 0 ≤ C ∧ …`) such that
+  for integer `B ≥ 1`, with `B : ℕ`, the number of points
+  `ξ ∈ ℤ^4` with `0 < |ξ_i| ≤ B` and coprime coordinates,
+  encoded `∀ d : ℕ, (∀ i, (d:ℤ) ∣ ξ i) → d = 1` (that is,
+  `gcd = 1`; the `d = 0` premise is false since every
+  `ξ_i ≠ 0`), on Cayley's
+  cubic surface `∑_i ∏_{i'≠i} ξ_{i'} = 0` and on none of its nine
+  lines is at most `C · B (log 2B)^6`, the derived bound
+  `≪ B (log 2B)^6` (the integer restriction is weaker than a
+  real-`B` form, the safe direction). Of the nine lines, the six
+  coordinate lines are excluded by `0 < |ξ_i|` for all `i`; the
+  three pair lines are the explicit conjunctions in `hbCount`:
+  `¬(ξ_0 + ξ_1 = 0 ∧ ξ_2 + ξ_3 = 0)`,
+  `¬(ξ_0 + ξ_2 = 0 ∧ ξ_1 + ξ_3 = 0)` and
+  `¬(ξ_0 + ξ_3 = 0 ∧ ξ_1 + ξ_2 = 0)`.
 
-| Paper | Lean | File | Hypotheses |
-|---|---|---|---|
-| Theorem 1.1 | `assembly_thm_equation` | `Assembly.lean` | `BKHypothesis`, `HBHypothesis` |
-| Corollary 1.2 | `assembly_cor_equation` | `Assembly.lean` | `BKHypothesis`, `HBHypothesis` |
-| Theorem 1.3, first assertion | `thm_fractions` | `Assembly.lean` | none |
-| Theorem 1.3, second assertion ("In particular") | `thm_fractions_equal` | `Assembly.lean` | none |
+One bundling qualification: in the paper the lower bounds
+`⌊N/6⌋ N^{r-2} ≤ F_r(N)` (Theorem 1.1) and
+`⌊N/2⌋(⌊N/2⌋-1) ≤ J_3(N)` (Corollary 1.2(ii)) are unconditional
+constructions, but as formalized they are delivered only given
+`hBK` and `hHB`, because each headline statement bundles its lower
+and upper bounds under the same hypotheses. The hypotheses are
+cited theorems, so the mathematical content is recoverable, but
+the formal implication as stated is conditional.
 
-The statement of `thm_fractions` uses no definition of the project: the count and the two
-maxima ρ* and Y* are written out in it.
+Theorem 1.3 and Proposition `prop:blockh` are unconditional.
 
-### Intermediate results
+Not formalized, declared plainly: Remark 4.6 (`rem:k4`) and
+Remark 5.3 (`rem:Jr`), the introductory discussion statements, and
+the "in particular" special case of Theorem 1.3 as a separate
+statement. See `formalization.yaml` for the statement-by-statement
+alignment and fidelity notes.
 
-| Section | File | Results |
-|---|---|---|
-| 2 | `Section2.lean` | Lemma 2.1 `lem_factors_i`, `lem_factors_ii_chain`, `lem_factors_ii_coprime`, `lem_factors_iii`; Lemma 2.2 `lem_crossden`; Lemma 2.3 `lem_lattice` |
-| 3 | `Section3.lean` | Lemma 3.1 `lem_sideA`, Lemma 3.2 `lem_sideB`, Proposition 3.3 `prop_block`, Lemma 3.4 `lem_terms` |
-| 4 | `Section4.lean` | Proposition 4.1 `prop_choice`, Lemma 4.2 `lem_exchange`, Lemma 4.3 `lem_one`, Lemma 4.4 `lem_reduction`, Proposition 4.5 `prop_Cr` |
-| 4 | `Assembly.lean` | Proposition 4.7 `prop_blockh_unconditional` |
-| 5 | `Section5.lean` | Lemma 5.1 `lem_blocks`, `lem_blocks_J` |
-| 5 | `Assembly.lean` | Lemma 5.2 `assembly_lem_counts`, under `BKHypothesis` and `HBHypothesis` |
+## Layout
 
-The definitions are in `Defs.lean`.
+- `Challenge.lean` — self-contained statement surface (Mathlib imports
+  only; the 25 needed definition bodies inlined verbatim from
+  `NondegenerateSums/Defs.lean` and `NondegenerateSums/Section5.lean`
+  (`fracCount`), docstrings verbatim except `fracCount`'s, which is
+  newly written), headline theorems with `sorry`.
+- `Solution.lean` — the same declarations, proved from the library.
+- `NondegenerateSums.lean`, `NondegenerateSums/` — the proof
+  development: `Defs` (core definitions and the two external-input
+  hypothesis propositions), `Section2` (level factors), `Section3`
+  (the two halves), `Section4` (the choice of the halves),
+  `Section5` (the equation with reciprocals), `AssemblyFractions`
+  and `Assembly` (discharge of the internal assembly hypotheses,
+  leaving only `hBK`/`hHB` explicit).
+- `comparator.json` — Palomar Comparator configuration.
+- `formalization.yaml` — formalization metadata (v0.4).
+- `lakefile.toml`, `lean-toolchain`, `lake-manifest.json` — Lake
+  package definition, Lean toolchain pin, and pinned dependency
+  manifest.
+- `.github/workflows/lean.yml`, `.gitignore` — CI build workflow
+  and ignore rules.
+- `CITATION.cff` — citation metadata.
+- `SHA256SUMS.txt` — SHA-256 checksums of the repository files.
+- `README.md` — this file.
+- `LICENSE` — Apache-2.0 licence text.
 
-### How the files depend on one another
-
-`Section4.lean` does not import `Section3.lean`, and `Section5.lean` imports neither. A result
-of these files that needs a result of an earlier section takes it as a hypothesis:
-
-| Declaration | Result | Hypotheses that stand for earlier results |
-|---|---|---|
-| `prop_blockh` (`Section4.lean`) | Proposition 4.7 | `BlockHypothesis` (Proposition 3.3), `TermsHypothesis` (Lemma 3.4) |
-| `fractionsHypothesis_of_block_terms` (`AssemblyFractions.lean`) | Theorem 1.3, first assertion; the proof of Section 4.6 | the same two |
-| `lem_counts`, `thm_equation`, `cor_equation` (`Section5.lean`) | Lemma 5.2, Theorem 1.1, Corollary 1.2 | `FractionsHypothesis` (Theorem 1.3, first assertion) |
-
-`Assembly.lean` proves the three hypotheses from the sections that contain the results
-(`blockHypothesis_of_section3`, `termsHypothesis_of_section3`,
-`fractionsHypothesis_of_section3`) and states the results without them. The declarations of
-the first two tables are the ones to read.
-
-### Not formalized
-
-- Remark 4.6 (why the method does not work for k = 4) and Remark 5.3 (on the order of J_r(N)).
-- The discussion of the introduction and the statements made there in passing: J_r(N) ≤ F_r(N),
-  F₂(N) = J₂(N), and the sharper bound F₂(N) ≪ N (log 2N)⁷ for r = 2.
-- The consequence J₃(N) = N^(2+o(1)) of Corollary 1.2 (ii), as a separate statement.
-
-Lemma 2.3 is proved in the paper with Pick's theorem; the formal proof is a different one, for
-the same statement with the same constant.
-
-## The two hypotheses
-
-Two theorems of other authors are used, in the proof of Lemma 5.2. Each is a hypothesis
-written in the statement of the theorems that use it. Neither is an axiom. The paper states
-Theorem 1.1, Corollary 1.2 and Lemma 5.2 without hypotheses and cites the two theorems in the
-proof; in Lean these three results are implications. Theorem 1.3 and Sections 2 to 4 do not
-use the two theorems.
-
-- `BKHypothesis` is Theorem 3 of T. F. Bloom and V. Kuperberg, *Odd moments and adding
-  fractions* (arXiv:2312.09021): for odd k ≥ 3 the number of solutions of a₁/q₁ + ⋯ + a_k/q_k ∈ ℤ
-  with (aᵢ, qᵢ) = 1, |aᵢ| ≤ n and qᵢ ≤ Q is ≪ (log Q)^O(1) n^((k+1)/2) Q^((k−1)/2), for
-  1 ≤ n ≤ Q and Q ≥ 2. The source states it for integers n and Q; this is `BKHypothesisCited`.
-  `BKHypothesis` is the same bound for real n and Q, and `bkHypothesis_of_cited` derives it.
-- `HBHypothesis` is the upper bound of D. R. Heath-Brown, *The density of rational points on
-  Cayley's cubic surface* (arXiv:math/0210333), in the form used in the paper: the number of
-  integer points with coprime coordinates and height at most B on the surface, outside its
-  nine lines, is ≪ B (log 2B)⁶ for B ≥ 1. The form cited, ≪ B (log B)⁶, is
-  `HBHypothesisCited`, for B ≥ 2, and `hbHypothesis_of_cited` derives `HBHypothesis` from it,
-  as the paper does.
-
-Theorem 1.1 and Corollary 1.2 are also stated with the two cited forms as hypotheses:
-`assembly_thm_equation_cited` and `assembly_cor_equation_cited`.
-
-## A convention of Lean
-
-In Lean every expression has a value, including some that are undefined on paper. The number
-of elements of an infinite type, `Nat.card`, is 0, so an upper bound for a count would say
-nothing if the type counted were infinite. The types counted in the main results are finite:
-
-| Count | Theorem | File |
-|---|---|---|
-| the count of Theorem 1.3 | `thm_fractions_finite` | `Assembly.lean` |
-| I_r(N), F_r(N), J_r(N) | `Ir_finite`, `Fr_finite`, `Jr_finite` | `Assembly.lean` |
-| ν_j(N) | `nu_finite` | `Assembly.lean` |
-
-The other conventions that occur in the main statements (division by zero, division and
-subtraction of natural numbers, suprema, logarithms and real powers) are listed in Section 6
-of `CORRESPONDENCE_MAP.md`, each with the reason why it changes nothing there.
+The author, Nour Eddine Nouar, read `Challenge.lean` on
+2026-12-29 and confirmed its statements match the paper; this
+author attestation is recorded in `formalization.yaml`
+(`author-verified`). It is not independent human peer review.
+Comparator acceptance was verified on Kaggle CPU on 2026-12-29
+("Your solution is okay!", both the Lean and nanoda kernels;
+that run used Comparator's `--inadvisably-no-sandbox` flag
+because bubblewrap is blocked in Kaggle containers; Palomar
+runs Comparator sandboxed in its own environment). This
+package has not been submitted to Palomar.
 
 ## Building
 
-    lake exe cache get
-    lake build
+Toolchain `leanprover/lean4:v4.37.0-rc1`, Mathlib `v4.37.0-rc1`.
 
-The toolchain is `leanprover/lean4:v4.37.0-rc1` (file `lean-toolchain`), with Mathlib at the
-tag `v4.37.0-rc1` (file `lakefile.toml`). With the prebuilt Mathlib files that the first
-command downloads, the build takes under one minute on four cores.
+```
+lake exe cache get
+lake build
+lake build Challenge Solution
+```
 
-## Axioms
+`lake exe cache get` fetches the Mathlib cache first, so `lake build`
+does not attempt a from-scratch Mathlib build.
 
-There is no `sorry`, no `admit` and no declared axiom in the project. Every theorem named in
-this file depends only on the three standard axioms of Lean with Mathlib, `propext`,
-`Classical.choice` and `Quot.sound`. This is checked by the file `AxiomCheck.lean`:
+`lake build` builds the library (the default target);
+`lake build Challenge Solution` additionally builds `Challenge`
+(with exactly four `sorry` warnings, by design) and `Solution`
+(clean). The headline theorems depend only on the standard
+axioms `propext`, `Classical.choice`, `Quot.sound`.
 
-    lake env lean AxiomCheck.lean
+## References
 
-The command fails if one of the 41 theorems listed in that file depends on any other axiom.
-The workflow of this repository runs it after the build, on every push and pull request.
+- [BK] T. F. Bloom, V. Kuperberg, *Odd moments and adding fractions*,
+  Proc. London Math. Soc. (3) 131 (2025), no. 1, e70068;
+  arXiv:2312.09021.
+- [HB] D. R. Heath-Brown, *The density of rational points on Cayley's
+  cubic surface*, Proceedings in Analytic Number Theory and
+  Diophantine Equations, Bonner Math. Schriften 360, Univ. Bonn, 2003;
+  arXiv:math/0210333.
 
-The workflow also runs
+## Submission
 
-    lake env leanchecker NondegenerateSums
+Palomar submission form: https://submit.palomar-registry.org/
 
-which reads the compiled files of the project and checks every declaration again with the
-kernel of Lean, independently of the elaborator that produced them.
+## License
 
-## Correspondence with the paper
-
-`CORRESPONDENCE_MAP.md` puts the statements of the paper and their Lean statements side by
-side, with the definitions they depend on, the two hypotheses in their cited and used forms,
-and what is not formalized. It is generated from the Lean source by `tools/build_map.py`, and
-the workflow checks that it agrees with the source:
-
-    python3 -I -B tools/build_map.py . --check CORRESPONDENCE_MAP.md
-
-What the formalization does not establish: that the Lean statements say what the paper says,
-which is a matter of reading, and which the correspondence map is meant to make short; the two
-cited theorems; and anything about the novelty of the results.
-
-## Files
-
-| File | Contents |
-|---|---|
-| `NondegenerateSums.lean` | imports the seven modules of the folder `NondegenerateSums` |
-| `NondegenerateSums/Defs.lean` | the definitions of the paper and the two hypotheses |
-| `NondegenerateSums/Section2.lean` to `Section5.lean` | Sections 2 to 5 of the paper |
-| `NondegenerateSums/AssemblyFractions.lean` | Theorem 1.3 from Proposition 4.7 (Section 4.6) |
-| `NondegenerateSums/Assembly.lean` | the results without the intermediate hypotheses; the cited forms; finiteness |
-| `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | configuration of the build |
-| `AxiomCheck.lean` | the axiom check |
-| `CORRESPONDENCE_MAP.md`, `tools/build_map.py` | the correspondence map and its generator |
-| `SHA256SUMS.txt` | SHA-256 of every other file of the repository; `sha256sum -c SHA256SUMS.txt` checks them |
-| `CITATION.cff`, `LICENSE` | how to cite; Apache License 2.0 |
-| `.gitignore` | keeps the build folder `.lake` out of the repository |
+Apache-2.0. Author and maintainer: Nour Eddine Nouar.
