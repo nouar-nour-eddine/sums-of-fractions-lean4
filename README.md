@@ -131,8 +131,7 @@ Comparator acceptance was verified on Kaggle CPU on 2026-12-29
 ("Your solution is okay!", both the Lean and nanoda kernels;
 that run used Comparator's `--inadvisably-no-sandbox` flag
 because bubblewrap is blocked in Kaggle containers; Palomar
-runs Comparator sandboxed in its own environment). This
-package has not been submitted to Palomar.
+runs Comparator sandboxed in its own environment).
 
 ## Building
 
@@ -162,10 +161,6 @@ axioms `propext`, `Classical.choice`, `Quot.sound`.
   cubic surface*, Proceedings in Analytic Number Theory and
   Diophantine Equations, Bonner Math. Schriften 360, Univ. Bonn, 2003;
   arXiv:math/0210333.
-
-## Submission
-
-Palomar submission form: https://submit.palomar-registry.org/
 
 ## License
 
