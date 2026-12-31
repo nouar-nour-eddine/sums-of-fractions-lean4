@@ -2,7 +2,7 @@
 
 Lean 4 / Mathlib formalization of Nour Eddine Nouar's paper
 *Non-degenerate sums of fractions and a symmetric equation with
-reciprocals* (Zenodo, https://doi.org/10.5281/zenodo.25550487),
+reciprocals* (Zenodo, https://doi.org/10.5281/zenodo.25550487; Hexagon: [hexagon:2612.12721v1](https://hexagonmath.org/2612.12721v1)),
 packaged in Palomar form: a trusted statement surface in
 `Challenge.lean`, the proof development in `NondegenerateSums/`, and
 `Solution.lean` proving exactly the Challenge statements.
