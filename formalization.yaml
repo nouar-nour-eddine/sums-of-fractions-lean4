@@ -315,7 +315,9 @@ review:
     --inadvisably-no-sandbox caveat in fidelity (6)).
     Apart from the author's
     own Challenge reading recorded above, this is agent review and
-    self-assessment, not independent human peer review.
+    self-assessment, not independent human peer review. The package
+    passed Palomar's mechanical verification on 2026-12-29
+    (20:30 UTC) at commit cfaaadec2631aacdb27637a8641ded56d2c2eab4.
 
 alignment:
   # Library declarations live in SumsFractions.*; the compared
